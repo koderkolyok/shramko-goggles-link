@@ -5,6 +5,7 @@ Fixes for the shipped receiver, as `git format-patch` files on natartos `f51ba1d
 | Patch | What it fixes |
 |---|---|
 | `0001-eyepiece-fix-a-double-free-in-the-EP_VIDEO-handler.patch` | An EP_VIDEO message was freed in the handler and again after the `switch` when video is off, or when it holds no access unit (a payload of 12 bytes or less, `sizeof(ep_video_t)`). Now only the free after the `switch` releases it. One line. |
+| `0002-eyepiece-add-swdec-ION-VIDEO0-scan-out-and-standalon.patch` | Section-3 N3 path (tested on stock N3 `01.00.09.00` under Enforcing SELinux from `/data/local/tmp`): `swdec_decode_img()` + `dispout_ion` (`libduml_hal` initialized with only `/dev/ion0` and `/dev/dji_display`, avoiding `/dev/vdec0` / `libcodec_debug_hub.so` abort; NEON I420 → NV12 into `0x330` ION pool → `VIDEO0`), `-K` standalone mode, `-R` reverse-connect mode, and `-D sw -O plane:1` flag precedence fix. `goggles-mods/dist/` on this branch is intentionally left unchanged for source-only N3 testing (`OUT=/tmp/n3-mods bash goggles-mods/build.sh`). |
 
 **When it happens (the receiver of 1.6.1 and earlier):**
 - **Video off, and the PC streams anyway.** At start the bridge turns video off when both of these happen, in this order:
